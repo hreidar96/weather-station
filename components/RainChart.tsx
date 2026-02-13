@@ -24,8 +24,8 @@ function RainChart({ results }: Props) {
   const dataFormatter = (number: number) => `${number} %`;
 
   return (
-    <Card>
-      <Title>Chances of Rain</Title>
+    <Card className="!bg-[#1a2744] !border-gray-700/50">
+      <Title className="!text-gray-100">Chances of Rain</Title>
       <AreaChart
         className="mt-6"
         data={data}

@@ -1,10 +1,17 @@
 "use client";
 
 import { Country, City } from "country-state-city";
+import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import Select from "react-select";
+import { createFilter } from "react-select";
 import { GlobeAltIcon } from "@heroicons/react/24/solid";
+
+const Select = dynamic(() => import("react-select").then((mod) => mod.default), {
+  ssr: false,
+}) as typeof import("react-select").default;
+
+const startMatchFilter = createFilter({ matchFrom: "start" });
 
 type option = {
   value: {
@@ -60,10 +67,12 @@ function CityPicker() {
           <label htmlFor="country">Land</label>
         </div>
         <Select
+          instanceId="country-select"
           className="text-black"
           value={selectedCountry}
           onChange={handleSelectedCountry}
           options={options}
+          filterOption={startMatchFilter}
         />
       </div>
 
@@ -74,9 +83,11 @@ function CityPicker() {
             <label htmlFor="country">Borg</label>
           </div>
           <Select
+            instanceId="city-select"
             className="text-black"
             value={selectedCity}
             onChange={handleSelectedCity}
+            filterOption={startMatchFilter}
             options={City.getCitiesOfCountry(
               selectedCountry.value.isoCode
             )?.map((state) => ({

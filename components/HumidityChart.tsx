@@ -24,8 +24,8 @@ function HumidityChart({ results }: Props) {
   const dataFormatter = (number: number) => `${number} %`;
 
   return (
-    <Card>
-      <Title>Humidity Levels</Title>
+    <Card className="!bg-[#1a2744] !border-gray-700/50">
+      <Title className="!text-gray-100">Humidity Levels</Title>
       <AreaChart
         className="mt-6"
         data={data}

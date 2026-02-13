@@ -25,8 +25,8 @@ function TempChart({ results }: Props) {
   const dataFormatter = (number: number) => `${number}`;
 
   return (
-    <Card>
-      <Title>Temperature & UV Index</Title>
+    <Card className="!bg-[#1a2744] !border-gray-700/50">
+      <Title className="!text-gray-100">Temperature & UV Index</Title>
       <AreaChart
         className="mt-6"
         data={data}

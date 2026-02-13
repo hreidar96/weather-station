@@ -1,3 +1,16 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+/* Dark theme overrides for Tremor chart internals */
+.recharts-cartesian-axis-tick-value {
+  fill: #9ca3af !important;
+}
+
+.recharts-cartesian-grid line {
+  stroke: #374151 !important;
+}
+
+.tremor-Legend-legendText,
+.tremor-Legend-text {
+  color: #d1d5db !important;
+}
