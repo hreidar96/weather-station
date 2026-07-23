@@ -1,18 +1,24 @@
-"use client";
+import Card from "./Card";
 
-import { Card, Metric, Text, Color } from "@tremor/react";
+const accents = {
+  yellow: "border-t-yellow-400",
+  green: "border-t-green-400",
+  rose: "border-t-rose-400",
+  cyan: "border-t-cyan-400",
+  violet: "border-t-violet-400",
+} as const;
 
 type Props = {
   title: string;
   metric: string;
-  color?: Color;
+  color?: keyof typeof accents;
 };
 
-function StatCard({ title, metric, color }: Props) {
+function StatCard({ title, metric, color = "cyan" }: Props) {
   return (
-    <Card decoration="top" decorationColor={color} className="!bg-[#1a2744] !border-gray-700/50">
-      <Text className="!text-gray-400">{title}</Text>
-      <Metric className="!text-gray-100">{metric}</Metric>
+    <Card className={`w-full border-t-4 ${accents[color]}`}>
+      <p className="text-sm text-gray-400">{title}</p>
+      <p className="mt-1 text-3xl font-semibold text-gray-100">{metric}</p>
     </Card>
   );
 }

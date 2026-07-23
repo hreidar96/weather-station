@@ -2,9 +2,9 @@
 
 import { MoonIcon, SunIcon } from "@heroicons/react/24/solid";
 import Image from "next/image";
+import Link from "next/link";
 import CityPicker from "./CityPicker";
 import weatherCodeToString from "@/lib/weatherCodeToString";
-import { useRouter } from "next/navigation";
 
 type Props = {
   city: string;
@@ -14,55 +14,56 @@ type Props = {
 };
 
 function InformationPanel({ city, lat, long, results }: Props) {
-  const router = useRouter();
+  const weather = weatherCodeToString[results.current_weather.weathercode];
 
   return (
-    <div className="bg-gradient-to-br from-[#394F68] to-[#183B7E] text-white p-10">
+    <aside className="bg-gradient-to-br from-[#394F68] to-[#183B7E] p-10 text-white md:sticky md:top-0 md:h-screen md:w-96 md:shrink-0 md:overflow-y-auto">
       <div className="pb-10">
-        <button type="button" onClick={() => router.push("/")}>
-          <h1 className="text-4xl md:text-6xl font-bold">{decodeURI(city)}</h1>
-        </button>
-        <p className="text-xs text-gray-400 pt-2.5">
-          Long/Lat: {long}, {lat}
+        <Link href="/">
+          <h1 className="break-words text-4xl font-bold">
+            {decodeURIComponent(city)}
+          </h1>
+        </Link>
+        <p className="pt-2.5 text-xs text-gray-400">
+          Lengd/breidd: {long}, {lat}
         </p>
       </div>
+
       <CityPicker />
 
-      <hr className="my-10" />
+      <hr className="my-10 border-white/30" />
 
-      <div className="mt-5 flex items-center justify-between space-x-10 mb-5">
+      <div className="mb-5 mt-5 flex items-center justify-between space-x-10">
         <div>
-          <p className="text-xl">
-            {new Date().toLocaleDateString("en-GB", {
+          <p className="text-xl" suppressHydrationWarning>
+            {new Date().toLocaleDateString("is-IS", {
               weekday: "long",
               year: "numeric",
               month: "long",
               day: "numeric",
+              timeZone: results.timezone,
             })}
           </p>
-          <p className="font-extralight">
-            Time Zone: {Intl.DateTimeFormat().resolvedOptions().timeZone}
-          </p>
+          <p className="font-extralight">Tímabelti: {results.timezone}</p>
         </div>
 
-        <p className="text-xl font-bold uppercase">
-          {new Date().toLocaleTimeString("en-GB", {
-            hour: "numeric",
-            minute: "numeric",
-            hour12: true,
+        <p className="text-xl font-bold" suppressHydrationWarning>
+          {new Date().toLocaleTimeString("is-IS", {
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: false,
+            timeZone: results.timezone,
           })}
         </p>
       </div>
 
-      <hr className="mt-10 mb-5" />
+      <hr className="mb-5 mt-10 border-white/30" />
 
-      <div className=" flex items-center justify-between">
+      <div className="flex items-center justify-between">
         <div>
           <Image
-            src={`https://www.weatherbit.io/static/img/icons/${
-              weatherCodeToString[results.current_weather.weathercode].icon
-            }.png`}
-            alt={weatherCodeToString[results.current_weather.weathercode].label}
+            src={`https://www.weatherbit.io/static/img/icons/${weather.icon}.png`}
+            alt={weather.label}
             width={75}
             height={75}
           />
@@ -72,45 +73,33 @@ function InformationPanel({ city, lat, long, results }: Props) {
               {results.current_weather.temperature.toFixed(1)}°C
             </p>
 
-            <p className="text-right font-extralight text-lg">
-              {weatherCodeToString[results.current_weather.weathercode].label}
+            <p className="text-right text-lg font-extralight">
+              {weather.label}
             </p>
           </div>
         </div>
       </div>
 
-      <div className="space-y-2 py-2">
-        <div className="flex items-center space-x-2 px-4 py-3 border border-[#6F90CD] rounded-md bg-[#405885]">
-          <SunIcon className="h-10 w-10 text-gray-400" />
+      <div className="space-y-2 py-5">
+        <div className="flex items-center space-x-2 rounded-md border border-[#6F90CD] bg-[#405885] px-4 py-3">
+          <SunIcon className="h-10 w-10 text-yellow-200" />
 
-          <div className="flex-1 flex justify-between items-center">
-            <p className="font-extralight">Sunrise</p>
-            <p className="uppercase text-2xl">
-              {new Date(results.daily.sunrise[0]).toLocaleTimeString("en-GB", {
-                hour: "numeric",
-                minute: "numeric",
-                hour12: true,
-              })}
-            </p>
+          <div className="flex flex-1 items-center justify-between">
+            <p className="font-extralight">Sólarupprás</p>
+            <p className="text-2xl">{results.daily.sunrise[0].slice(11, 16)}</p>
           </div>
         </div>
 
-        <div className="flex items-center space-x-2 px-4 py-3 border border-[#6F90CD] rounded-md bg-[#405885]">
-          <MoonIcon className="h-10 w-10 text-gray-400" />
+        <div className="flex items-center space-x-2 rounded-md border border-[#6F90CD] bg-[#405885] px-4 py-3">
+          <MoonIcon className="h-10 w-10 text-gray-300" />
 
-          <div className="flex-1 flex justify-between items-center">
-            <p className="font-extralight">Sunset</p>
-            <p className="uppercase text-2xl">
-              {new Date(results.daily.sunset[0]).toLocaleTimeString("en-GB", {
-                hour: "numeric",
-                minute: "numeric",
-                hour12: true,
-              })}
-            </p>
+          <div className="flex flex-1 items-center justify-between">
+            <p className="font-extralight">Sólsetur</p>
+            <p className="text-2xl">{results.daily.sunset[0].slice(11, 16)}</p>
           </div>
         </div>
       </div>
-    </div>
+    </aside>
   );
 }
 

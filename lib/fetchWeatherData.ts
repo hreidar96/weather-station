@@ -32,16 +32,25 @@ export default async function fetchWeatherData(
   const url =
     `https://api.open-meteo.com/v1/forecast` +
     `?latitude=${lat}&longitude=${long}` +
-    `&timezone=GMT&current_weather=true` +
+    `&timezone=auto&current_weather=true` +
     `&daily=${DAILY_PARAMS}` +
     `&hourly=${HOURLY_PARAMS}`;
 
-  const res = await fetch(url);
+  // Cache for the page's ISR window so reload bursts don't hit
+  // Open-Meteo's per-minute rate limit.
+  const res = await fetch(url, { next: { revalidate: 60 } });
+
+  const body = await res.text();
 
   if (!res.ok) {
-    const body = await res.text();
     throw new Error(`Open-Meteo API error: ${res.status} – ${body}`);
   }
 
-  return res.json();
+  try {
+    return JSON.parse(body);
+  } catch {
+    throw new Error(
+      `Open-Meteo returned invalid JSON (status ${res.status}, ${body.length} bytes)`
+    );
+  }
 }

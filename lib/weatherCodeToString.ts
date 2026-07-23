@@ -6,116 +6,116 @@ const weatherCodeToString: {
 } = {
   0: {
     icon: "c01d",
-    label: "Clear sky",
+    label: "Heiðskírt",
   },
   1: {
     icon: "c02d",
-    label: "Mainly clear",
+    label: "Léttskýjað",
   },
   2: {
     icon: "c03d",
-    label: "Partly cloudy",
+    label: "Hálfskýjað",
   },
   3: {
     icon: "c04d",
-    label: "Overcast",
+    label: "Alskýjað",
   },
 
   45: {
     icon: "s05d",
-    label: "Fog",
+    label: "Þoka",
   },
   48: {
     icon: "s05d",
-    label: "Deposit rime fog",
+    label: "Hrímþoka",
   },
   51: {
     icon: "d01d",
-    label: "Drizzle",
+    label: "Súld",
   },
   53: {
     icon: "d01d",
-    label: "Drizzle",
+    label: "Súld",
   },
   55: {
     icon: "d01d",
-    label: "Drizzle",
+    label: "Súld",
   },
   56: {
     icon: "d01d",
-    label: "Freezing Drizzle",
+    label: "Frostsúld",
   },
   57: {
     icon: "d01d",
-    label: "Freezing Drizzle",
+    label: "Frostsúld",
   },
   61: {
     icon: "r01d",
-    label: "Rain",
+    label: "Rigning",
   },
   63: {
     icon: "r01d",
-    label: "Rain",
+    label: "Rigning",
   },
   65: {
     icon: "r01d",
-    label: "Rain",
+    label: "Rigning",
   },
   66: {
     icon: "f01d",
-    label: "Freezing Rain",
+    label: "Frostrigning",
   },
   67: {
     icon: "f01d",
-    label: "Freezing Rain",
+    label: "Frostrigning",
   },
   71: {
     icon: "s02d",
-    label: "Snow",
+    label: "Snjókoma",
   },
   73: {
     icon: "s02d",
-    label: "Snow",
+    label: "Snjókoma",
   },
   75: {
     icon: "s02d",
-    label: "Snow",
+    label: "Snjókoma",
   },
   77: {
     icon: "s02d",
-    label: "Snow Grains",
+    label: "Kornsnjór",
   },
   80: {
     icon: "r02d",
-    label: "Rain Showers",
+    label: "Skúrir",
   },
   81: {
     icon: "r02d",
-    label: "Rain Showers",
+    label: "Skúrir",
   },
   82: {
     icon: "r02d",
-    label: "Rain Showers",
+    label: "Skúrir",
   },
   85: {
     icon: "s01d",
-    label: "Snow Showers",
+    label: "Él",
   },
   86: {
     icon: "s01d",
-    label: "Snow Showers",
+    label: "Él",
   },
   95: {
     icon: "t04d",
-    label: "Thunderstorm",
+    label: "Þrumuveður",
   },
   96: {
     icon: "t04d",
-    label: "Thunderstorm",
+    label: "Þrumuveður",
   },
   99: {
     icon: "t04d",
-    label: "Thunderstorm",
+    label: "Þrumuveður",
   },
 };
 

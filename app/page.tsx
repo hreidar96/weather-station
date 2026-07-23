@@ -1,27 +1,26 @@
-"use client";
-
 import CityPicker from "@/components/CityPicker";
-import { Card, Divider, Subtitle, Text } from "@tremor/react";
+import Card from "@/components/Card";
 import Link from "next/link";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#394F68] to-[#183B7E] p-10 flex flex-col justify-center items-center">
-      <Card className="max-w-4xl mx-auto !bg-[#1a2744] !border-gray-700/50">
-        <Text className="text-3xl font-bold text-center mb-10 sm:text-4xl lg:text-6xl !text-gray-100">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-br from-[#394F68] to-[#183B7E] p-10">
+      <Card className="mx-auto w-full max-w-4xl">
+        <h1 className="mb-6 text-center text-3xl font-bold text-gray-100 sm:text-4xl lg:text-6xl">
           Veðurstöðin
-        </Text>
-        <Subtitle className="text-xl text-center !text-gray-400">
-          Powered by OpenAI, Next.js, TailwindCSS, Tremor 2.0 + more!
-        </Subtitle>
-        <Divider className="my-10 !border-gray-700" />
-        <Card className="bg-gradient-to-br from-[#394F68] to-[#183B7E]">
+        </h1>
+        <p className="text-center text-xl text-gray-400">
+          Rauntíma veðurupplýsingar og gervigreindarsamantekt fyrir hvaða stað
+          sem er í heiminum
+        </p>
+        <hr className="my-10 border-gray-700" />
+        <div className="rounded-xl bg-gradient-to-br from-[#394F68] to-[#183B7E] p-6">
           <CityPicker />
-        </Card>
+        </div>
       </Card>
-      <footer className="mt-5">
-        <Link href={"https://open-meteo.com/"}>
-          Weather data by Open-Meteo.com
+      <footer className="mt-5 text-sm text-gray-300">
+        <Link href="https://open-meteo.com/" className="hover:text-white">
+          Veðurgögn frá Open-Meteo.com
         </Link>
       </footer>
     </div>

@@ -16,7 +16,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark">
+    <html lang="is" className="dark">
       <body className={`${inter.className} bg-[#0f1729] text-gray-100`}>
         {children}
         <Analytics />

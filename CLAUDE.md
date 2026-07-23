@@ -8,41 +8,35 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 npm run dev       # Start dev server (localhost:3000)
 npm run build     # Production build
 npm run start     # Run production server
-npm run lint      # ESLint with next/core-web-vitals
+npm run lint      # ESLint flat config (eslint.config.mjs)
 ```
 
 No test framework is configured.
 
 ## Environment Variables
 
-Required in `.env.local`:
-- `OPENAI_API_KEY` — OpenAI ChatGPT API key
-- `API_URL` — StepZen GraphQL endpoint
-- `NEXT_PUBLIC_STEPZEN_API_KEY` — StepZen API key (client-accessible)
+Required in `.env.local` (and in Vercel project settings for production):
 
-`VERCEL_URL` is set automatically in production. `getBasePath()` in `lib/getBasePath.ts` returns `http://localhost:3000` in dev or `https://{VERCEL_URL}` in production.
+- `OPENAI_API_KEY` — OpenAI API key for the weather summary
 
 ## Architecture
 
-**Next.js App Router** (experimental appDir) with hybrid server/client components. TypeScript strict mode. Styled with TailwindCSS + Tremor React for charts/dashboard UI.
+**Next.js App Router** with hybrid server/client components. TypeScript strict mode. Styled with TailwindCSS v4 (CSS-first — no tailwind.config.js). Charts are Recharts.
 
 ### Data Flow
 
-1. **CityPicker** (client component) lets user select country → city using `country-state-city` library
-2. Navigates to `/location/[city]/[lat]/[long]` (dynamic route)
-3. Page (async server component) fetches weather via **Apollo Client → StepZen GraphQL → Open-Meteo API**
-4. Raw data is transformed by `lib/cleanData.ts` and POSTed to `/api/getWeatherSummary/route.ts`
-5. That API route calls **OpenAI ChatGPT** to generate a weather summary (presenter style, max 100 words)
-6. Charts (Tremor AreaChart) render 24-hour forecasts for temperature, precipitation, and humidity
+1. **CityPicker** (client component) is a debounced typeahead against the **Open-Meteo Geocoding API** (`language=is`), plus a browser-geolocation button
+2. Selecting a result navigates to `/location/[city]/[lat]/[long]` (dynamic route, ISR 60s)
+3. The page (async server component) fetches weather from **Open-Meteo** via `lib/fetchWeatherData.ts` (`timezone=auto`, so all times are location-local wall-clock strings)
+4. Weather data renders immediately; the **AI summary** (`components/WeatherSummary.tsx`) is an async server component wrapped in `<Suspense>` — it calls OpenAI (`gpt-4o-mini`) with data trimmed by `lib/cleanData.ts` and streams in after. Failures render a fallback callout, never crash the page
+5. `openai.ts` exports a lazy client getter so a missing key fails at request time, not at build/module load
 
 ### Key Directories
 
-- `app/` — Next.js App Router pages and API routes
-- `components/` — Client components (CityPicker, charts, stat/callout cards, InformationPanel)
-- `graphql/queries/` — GraphQL query definitions for weather data
-- `lib/` — Utilities: `cleanData.ts`, `weatherCodeToString.ts` (WMO code → icon/label), `getBasePath.ts`
-- `stepzen/` — StepZen GraphQL schema config proxying Open-Meteo API
-- `typings.d.ts` — Global TypeScript interfaces (Root, Hourly, Daily)
+- `app/` — App Router pages (home, location route with `loading.tsx`)
+- `components/` — `Card` (shared surface), `ForecastChart` (Recharts area-chart wrapper), the three chart components, `CityPicker`, `InformationPanel` (sticky sidebar), `StatCard`, `CalloutCard`, `WeatherSummary`
+- `lib/` — `fetchWeatherData.ts`, `cleanData.ts`, `weatherCodeToString.ts` (WMO code → weatherbit icon + Icelandic label)
+- `typings.d.ts` — global weather data interfaces (`Root`, `Hourly`, `Daily`)
 
 ### Path Alias
 
@@ -50,7 +44,12 @@ Required in `.env.local`:
 
 ## UI Notes
 
-- Primary UI language is **Icelandic**
-- Weather icons sourced from `weatherbit.io` (whitelisted in `next.config.js`)
-- Pages use ISR with 60-second revalidation
-- Tremor components listed in `serverComponentsExternalPackages` in next.config.js
+- UI language is **Icelandic** throughout (`<html lang="is">`), including AI summaries, weather-condition labels, dates (`is-IS`), and 24-hour times
+- Hour values for charts and sunrise/sunset are sliced from the API's local-time strings (`time.slice(11, 16)`), not parsed via `Date`, to avoid browser-timezone shifts
+- Chart series colors (`#3987e5` blue, `#009e00` green) are validated for colorblind safety and ≥3:1 contrast against the `#1a2744` card surface — keep them consistent
+- Weather icons come from `weatherbit.io` (whitelisted in next.config.js)
+
+## Version Pins
+
+- `typescript` is pinned to 5.x — Next.js does not yet support the TS 7 native compiler
+- `eslint` is pinned to ^9 — `eslint-plugin-react` (via eslint-config-next) breaks on ESLint 10

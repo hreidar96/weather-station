@@ -1,44 +1,27 @@
 "use client";
 
-import { Card, AreaChart, Title } from "@tremor/react";
+import ForecastChart from "./ForecastChart";
 
 type Props = {
   results: Root;
 };
 
 function TempChart({ results }: Props) {
-  const hourly = results?.hourly.time
-    .map((time) =>
-      new Date(time).toLocaleString("en-US", {
-        hour: "numeric",
-        hour12: false,
-      })
-    )
-    .slice(0, 24);
-
-  const data = hourly.map((hour, i) => ({
-    time: Number(hour),
-    "UV Index": results.hourly.uv_index[i],
-    "Temperature (C)": results.hourly.temperature_2m[i],
+  const data = results.hourly.time.slice(0, 24).map((time, i) => ({
+    time: Number(time.slice(11, 13)),
+    "Hiti (°C)": results.hourly.temperature_2m[i],
+    "UV stuðull": results.hourly.uv_index[i],
   }));
 
-  const dataFormatter = (number: number) => `${number}`;
-
   return (
-    <Card className="!bg-[#1a2744] !border-gray-700/50">
-      <Title className="!text-gray-100">Temperature & UV Index</Title>
-      <AreaChart
-        className="mt-6"
-        data={data}
-        showLegend
-        index="time"
-        categories={["Temperature (C)", "UV Index"]}
-        colors={["yellow", "rose"]}
-        minValue={0}
-        valueFormatter={dataFormatter}
-        yAxisWidth={40}
-      />
-    </Card>
+    <ForecastChart
+      title="Hitastig og UV stuðull"
+      data={data}
+      series={[
+        { key: "Hiti (°C)", color: "#3987e5" },
+        { key: "UV stuðull", color: "#009e00" },
+      ]}
+    />
   );
 }
 

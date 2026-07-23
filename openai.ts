@@ -1,7 +1,14 @@
 import OpenAI from "openai";
 
-const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
-});
+let client: OpenAI | null = null;
 
-export default openai;
+// Lazy singleton so a missing OPENAI_API_KEY fails at request time
+// (where it can be caught) instead of crashing module evaluation/build.
+export default function getOpenAI(): OpenAI {
+  if (!client) {
+    client = new OpenAI({
+      apiKey: process.env.OPENAI_API_KEY,
+    });
+  }
+  return client;
+}
